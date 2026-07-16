@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - BusTicketBooking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="history">
+
+    <nav class="navbar">
+        <div class="logo">🚌 Bus<span>Ticket</span></div>
+        <button class="nav-toggle" onclick="toggleNav()">☰</button>
+        <ul class="nav-links" id="navLinks"></ul>
+    </nav>
+
+    <section class="table-container">
+        <h2>My Bookings</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Bus</th>
+                        <th>Route</th>
+                        <th>Date</th>
+                        <th>Seat</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTableBody">
+                    <tr><td colspan="8"><div class="loading"><div class="spinner"></div></div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 BusTicketBooking. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

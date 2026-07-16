@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - BusTicketBooking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="payment">
+
+    <nav class="navbar">
+        <div class="logo">🚌 Bus<span>Ticket</span></div>
+        <button class="nav-toggle" onclick="toggleNav()">☰</button>
+        <ul class="nav-links" id="navLinks"></ul>
+    </nav>
+
+    <section class="payment-page">
+        <div class="payment-summary">
+            <h2>Booking Summary</h2>
+            <div class="summary-row"><span class="label">Bus</span><span id="payBusName">-</span></div>
+            <div class="summary-row"><span class="label">Route</span><span id="payRoute">-</span></div>
+            <div class="summary-row"><span class="label">Date</span><span id="payDate">-</span></div>
+            <div class="summary-row"><span class="label">Seats</span><span id="paySeats">-</span></div>
+            <div class="summary-row"><span class="label">Fare per seat</span><span id="payFarePerSeat">-</span></div>
+            <div class="summary-row"><span>Total Amount</span><span id="payTotal" style="color:var(--success)">-</span></div>
+        </div>
+
+        <div class="payment-summary">
+            <h2>Select Payment Method</h2>
+            <div class="payment-methods">
+                <div class="payment-option" data-method="UPI">📱 UPI</div>
+                <div class="payment-option" data-method="Credit Card">💳 Credit Card</div>
+                <div class="payment-option" data-method="Debit Card">💳 Debit Card</div>
+                <div class="payment-option" data-method="Net Banking">🏦 Net Banking</div>
+                <div class="payment-option" data-method="Wallet">👛 Wallet</div>
+            </div>
+
+            <div style="text-align:center;margin-top:1.5rem">
+                <button class="btn btn-success" id="payBtn" onclick="processPayment()" style="width:auto;padding:0.8rem 3rem;background:var(--secondary)">
+                    Confirm Payment
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 BusTicketBooking. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - BusTicketBooking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="passenger-dashboard">
+
+    <nav class="navbar">
+        <div class="logo">🚌 Bus<span>Ticket</span></div>
+        <button class="nav-toggle" onclick="toggleNav()">☰</button>
+        <ul class="nav-links" id="navLinks"></ul>
+    </nav>
+
+    <section class="dashboard">
+        <h1>My Dashboard</h1>
+
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-icon">🎫</div>
+                <div class="stat-number" id="statTotal">0</div>
+                <div class="stat-label">Total Bookings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚌</div>
+                <div class="stat-number" id="statUpcoming">0</div>
+                <div class="stat-label">Upcoming Trips</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-number" id="statCompleted">0</div>
+                <div class="stat-label">Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">❌</div>
+                <div class="stat-number" id="statCancelled">0</div>
+                <div class="stat-label">Cancelled</div>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <h2 style="padding:1rem;color:var(--primary)">Recent Bookings</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bus</th>
+                        <th>Route</th>
+                        <th>Date</th>
+                        <th>Seat</th>
+                        <th>Status</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody id="recentBookingsBody">
+                    <tr><td colspan="6"><div class="loading"><div class="spinner"></div></div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 BusTicketBooking. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

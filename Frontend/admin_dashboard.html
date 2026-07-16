@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BusTicketBooking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="admin-dashboard">
+
+    <nav class="navbar">
+        <div class="logo">🚌 Bus<span>Ticket</span></div>
+        <button class="nav-toggle" onclick="toggleNav()">☰</button>
+        <ul class="nav-links" id="navLinks"></ul>
+    </nav>
+
+    <section class="dashboard">
+        <h1>Admin Dashboard</h1>
+
+        <div id="adminAlert"></div>
+
+        <div style="margin-bottom:1rem">
+            <button class="btn btn-secondary" onclick="seedSampleData()" style="width:auto;padding:0.6rem 1.5rem">
+                Load Sample Data
+            </button>
+        </div>
+
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-number" id="adminPassengerCount">0</div>
+                <div class="stat-label">Passengers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚌</div>
+                <div class="stat-number" id="adminBusCount">0</div>
+                <div class="stat-label">Buses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🛣️</div>
+                <div class="stat-number" id="adminRouteCount">0</div>
+                <div class="stat-label">Routes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎫</div>
+                <div class="stat-number" id="adminBookingCount">0</div>
+                <div class="stat-label">Bookings</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-number" id="adminPaymentCount">0</div>
+                <div class="stat-label">Payments</div>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchAdminTab('tabPassengers')">Passengers</button>
+            <button class="tab-btn" onclick="switchAdminTab('tabBuses')">Buses</button>
+            <button class="tab-btn" onclick="switchAdminTab('tabRoutes')">Routes</button>
+            <button class="tab-btn" onclick="switchAdminTab('tabBookings')">Bookings</button>
+            <button class="tab-btn" onclick="switchAdminTab('tabPayments')">Payments</button>
+        </div>
+
+        <!-- Passengers Tab -->
+        <div class="admin-tab-content active" id="tabPassengers">
+            <div class="admin-form-card">
+                <h3>Add Passenger</h3>
+                <div class="form-row">
+                    <div class="form-group"><label>ID</label><input type="number" id="apId" placeholder="Passenger ID"></div>
+                    <div class="form-group"><label>Name</label><input type="text" id="apName" placeholder="Full Name"></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="apEmail" placeholder="Email"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Phone</label><input type="tel" id="apPhone" placeholder="Phone"></div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="apGender">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Address</label><input type="text" id="apAddress" placeholder="Address"></div>
+                    <div class="form-group"><label>Password</label><input type="password" id="apPassword" placeholder="Password"></div>
+                </div>
+                <button class="btn btn-primary" onclick="addPassenger()" style="width:auto;margin-top:0.5rem">Add Passenger</button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Gender</th><th>Address</th><th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminPassengersBody">
+                        <tr><td colspan="7"><div class="loading"><div class="spinner"></div></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Buses Tab -->
+        <div class="admin-tab-content" id="tabBuses">
+            <div class="admin-form-card">
+                <h3>Add Bus</h3>
+                <div class="form-row">
+                    <div class="form-group"><label>ID</label><input type="number" id="abId" placeholder="Bus ID"></div>
+                    <div class="form-group"><label>Name</label><input type="text" id="abName" placeholder="Bus Name"></div>
+                    <div class="form-group"><label>Number</label><input type="text" id="abNumber" placeholder="Bus Number"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Type</label>
+                        <select id="abType">
+                            <option value="AC Sleeper">AC Sleeper</option>
+                            <option value="Non-AC Sleeper">Non-AC Sleeper</option>
+                            <option value="AC Seater">AC Seater</option>
+                            <option value="Non-AC Seater">Non-AC Seater</option>
+                            <option value="Luxury">Luxury</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Total Seats</label><input type="number" id="abSeats" placeholder="Total Seats"></div>
+                    <div class="form-group"><label>Operator</label><input type="text" id="abOperator" placeholder="Operator Name"></div>
+                </div>
+                <button class="btn btn-primary" onclick="addBus()" style="width:auto;margin-top:0.5rem">Add Bus</button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Name</th><th>Number</th><th>Type</th><th>Seats</th><th>Operator</th><th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminBusesBody">
+                        <tr><td colspan="7"><div class="loading"><div class="spinner"></div></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Routes Tab -->
+        <div class="admin-tab-content" id="tabRoutes">
+            <div class="admin-form-card">
+                <h3>Add Route</h3>
+                <div class="form-row">
+                    <div class="form-group"><label>Route ID</label><input type="number" id="arId" placeholder="Route ID"></div>
+                    <div class="form-group"><label>Bus Name</label><input type="text" id="arBusName" placeholder="Bus Name"></div>
+                    <div class="form-group"><label>Source</label><input type="text" id="arSource" placeholder="Source City"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Destination</label><input type="text" id="arDestination" placeholder="Destination City"></div>
+                    <div class="form-group"><label>Departure</label><input type="time" id="arDepTime"></div>
+                    <div class="form-group"><label>Arrival</label><input type="time" id="arArrTime"></div>
+                    <div class="form-group"><label>Fare (₹)</label><input type="number" id="arFare" placeholder="Fare"></div>
+                </div>
+                <button class="btn btn-primary" onclick="addRoute()" style="width:auto;margin-top:0.5rem">Add Route</button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Bus</th><th>Source</th><th>Destination</th><th>Departure</th><th>Arrival</th><th>Fare</th><th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminRoutesBody">
+                        <tr><td colspan="8"><div class="loading"><div class="spinner"></div></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Bookings Tab -->
+        <div class="admin-tab-content" id="tabBookings">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th><th>Passenger</th><th>Bus</th><th>Route</th><th>Date</th><th>Seat</th><th>Price</th><th>Status</th><th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminBookingsBody">
+                        <tr><td colspan="9"><div class="loading"><div class="spinner"></div></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Payments Tab -->
+        <div class="admin-tab-content" id="tabPayments">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Payment ID</th><th>Booking ID</th><th>Passenger</th><th>Amount</th><th>Method</th><th>Status</th><th>Transaction ID</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminPaymentsBody">
+                        <tr><td colspan="7"><div class="loading"><div class="spinner"></div></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 BusTicketBooking. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

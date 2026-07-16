@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Buses - BusTicketBooking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="bus-search">
+
+    <nav class="navbar">
+        <div class="logo">🚌 Bus<span>Ticket</span></div>
+        <button class="nav-toggle" onclick="toggleNav()">☰</button>
+        <ul class="nav-links" id="navLinks"></ul>
+    </nav>
+
+    <section class="bus-search-section">
+        <div class="search-form-card">
+            <h2 style="margin-bottom:1rem;color:var(--primary)">Search Available Buses</h2>
+            <form class="form-row" onsubmit="handleBusSearch(event)">
+                <div class="form-group">
+                    <label>From</label>
+                    <input type="text" id="busSearchSource" placeholder="Source City">
+                </div>
+                <div class="form-group">
+                    <label>To</label>
+                    <input type="text" id="busSearchDest" placeholder="Destination City">
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="busSearchDate">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:auto;min-height:46px">🔍 Search</button>
+            </form>
+        </div>
+
+        <div class="bus-results" id="busResults">
+            <div class="loading"><div class="spinner"></div></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 BusTicketBooking. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

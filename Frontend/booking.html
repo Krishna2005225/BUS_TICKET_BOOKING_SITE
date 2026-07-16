@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Seats - BusTicketBooking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="booking">
+
+    <nav class="navbar">
+        <div class="logo">🚌 Bus<span>Ticket</span></div>
+        <button class="nav-toggle" onclick="toggleNav()">☰</button>
+        <ul class="nav-links" id="navLinks"></ul>
+    </nav>
+
+    <section class="seat-selection">
+        <div class="bus-header">
+            <div>
+                <h2 id="busNameDisplay">Bus Name</h2>
+                <p id="routeDisplay" style="opacity:0.9">Source → Destination</p>
+            </div>
+            <div style="text-align:right">
+                <p id="dateDisplay" style="opacity:0.9"></p>
+                <p style="font-size:1.3rem;font-weight:700" id="fareDisplay">₹0</p>
+            </div>
+        </div>
+
+        <div class="seat-grid-container">
+            <div class="seat-legend">
+                <div class="legend-item"><div class="legend-box available"></div> Available</div>
+                <div class="legend-item"><div class="legend-box selected"></div> Selected</div>
+                <div class="legend-item"><div class="legend-box booked"></div> Booked</div>
+            </div>
+
+            <div style="text-align:center;margin-bottom:1rem;color:#666;font-size:0.85rem">
+                ▲ FRONT OF BUS ▲
+            </div>
+
+            <div class="seat-grid" id="seatGrid"></div>
+
+            <div class="selected-summary" id="selectedSummary">
+                <p style="color:#666">Click on seats to select them</p>
+            </div>
+
+            <div style="text-align:center;margin-top:1.5rem">
+                <button class="btn btn-secondary" onclick="confirmBooking()" style="width:auto;padding:0.8rem 3rem">
+                    Proceed to Payment
+                </button>
+                <p style="margin-top:0.5rem;color:#666;font-size:0.85rem">Max 6 seats per booking</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 BusTicketBooking. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
